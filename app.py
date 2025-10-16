@@ -7,7 +7,7 @@ import base64
 import io
 
 app = dash.Dash(__name__, external_stylesheets=[dbc.themes.BOOTSTRAP])
-server = app.server  # للـ deployment
+server = app.server
 
 app.index_string = '''
 <!DOCTYPE html>
@@ -182,56 +182,3 @@ def generate(n, opt_c, opt_f, act_c, act_f):
 
 if __name__ == '__main__':
     app.run_server(debug=False, host='0.0.0.0', port=8080)
-```
-
-**4. Commit changes**
-
----
-
-### **ج) عدل `requirements.txt`:**
-
-**1. افتح `requirements.txt`**
-**2. Edit واستبدله بده:**
-```
-dash
-dash-bootstrap-components
-pandas
-plotly
-openpyxl
-gunicorn
-```
-
-**3. Commit changes**
-
----
-
-## 🚀 **الخطوة 2: Deploy على Render**
-
-**1. روح:** https://render.com
-
-**2. اضغط:** "Get Started for Free"
-
-**3. سجل** بـ GitHub
-
-**4. بعد ما تسجل دخول، اضغط:** "New +" → "Web Service"
-
-**5. Connect الـ Repository:**
-- اختار `shawarmer-dashboard`
-- اضغط "Connect"
-
-**6. املى البيانات:**
-- **Name:** `shawarmer-dashboard`
-- **Environment:** Python 3
-- **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `gunicorn app:server`
-- **Instance Type:** Free
-
-**7. اضغط:** "Create Web Service"
-
----
-
-## ⏳ **استنى 5-10 دقائق**
-
-**هيظهر لك URL:**
-```
-https://shawarmer-dashboard.onrender.com
